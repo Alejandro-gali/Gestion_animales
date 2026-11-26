@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="styles.css">
+
+    <title>Index</title>
+</head>
+
+<body>
+    <h1>Tabla de Gestión de Animales</h1>
+
+    <div class="botones">
+        <button onclick="limpiar_filtro()">Limpiar Filtros</button><br /><br />
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Especie</th>
+                <th>Agresividad del 1-10</th>
+                <th>Hábitat</th>
+                <th>Régimen Alimenticio</th>
+            </tr>
+        </thead>
+        <tbody id="cuerpo">
+            <!-- Elementos -->
+        </tbody>
+        <tfoot id="pie">
+            <!-- Total de elementos -->
+        </tfoot>
+    </table><br />
+
+    <div class="botones">
+        <button onclick="filtrar_nombre()">Filtrar</button>
+        <button onclick="max_min()">Mostrar los animales más y menos agresivos</button>
+        <button onclick="anyadir_animal()">Añadir un animal</button>
+    </div>
+
+</body>
+
+</html>

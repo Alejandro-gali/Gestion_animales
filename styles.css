@@ -1,0 +1,176 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap");
+
+:root {
+  --fondo: #e9efea;
+  --superficie: #ffffff;
+  --musgo: #1f3d2b;
+  --musgo-claro: #2f5a40;
+  --ambar: #c98a1b;
+  --texto: #1d2a22;
+  --texto-suave: #5b6b61;
+  --linea: #d5dfd7;
+  --fila-alterna: #f4f8f5;
+  --fila-hover: #e3efe6;
+  --radio: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 3rem 1.25rem;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+h1 {
+  max-width: 900px;
+  margin: 0 auto 1.5rem;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--musgo);
+}
+
+/* Tabla */
+table {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--superficie);
+  border-radius: var(--radio);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(31, 61, 43, 0.12);
+}
+
+thead th {
+  padding: 1rem 1.25rem;
+  background: var(--musgo);
+  color: #f1f6f2;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-align: left;
+  letter-spacing: 0.02em;
+  border-bottom: 4px solid var(--ambar);
+}
+
+tbody td {
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--linea);
+  color: var(--texto);
+}
+
+tbody tr:nth-child(even) {
+  background: var(--fila-alterna);
+}
+
+tbody tr {
+  transition: background 0.15s ease;
+}
+
+tbody tr:hover {
+  background: var(--fila-hover);
+}
+
+/* El nombre destaca como primera columna */
+tbody td:first-child {
+  font-weight: 600;
+  color: var(--musgo);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Pie con el total */
+tfoot td,
+tfoot th {
+  padding: 1rem 1.25rem;
+  background: var(--fila-alterna);
+  border-top: 2px solid var(--musgo);
+  font-weight: 600;
+  color: var(--musgo);
+  text-align: right;
+}
+
+/* Opcional: etiquetas de agresividad.
+   Añade desde JS una clase a la celda, por ejemplo:
+   <td class="nivel nivel-alta">Alta</td> */
+.nivel {
+  font-weight: 600;
+}
+.nivel-baja { color: #2e7d4f; }
+.nivel-media { color: var(--ambar); }
+.nivel-alta { color: #b3362b; }
+
+/* Móvil: la tabla se desplaza en horizontal en vez de romperse */
+@media (max-width: 640px) {
+  body {
+    padding: 2rem 0.75rem;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  thead th,
+  tbody td,
+  tfoot td {
+    padding: 0.75rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  tbody tr {
+    transition: none;
+  }
+}
+
+/* ---------- Botones ---------- */
+button {
+  padding: 0.65rem 1.25rem;
+  border: 2px solid var(--musgo);
+  border-radius: 10px;
+  background: var(--musgo);
+  color: #f1f6f2;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+button:hover {
+  background: var(--musgo-claro);
+  border-color: var(--musgo-claro);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--ambar);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.botones {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  max-width: 900px;
+  margin: 1.25rem auto;
+}
